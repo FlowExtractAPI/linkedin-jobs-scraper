@@ -1,10 +1,8 @@
-# 💼 LinkedIn Jobs Scraper — Salary & Recruiter Data
+## 💼 What is LinkedIn Jobs Scraper?
 
 Scrape LinkedIn job postings in bulk and get back a clean, spreadsheet-ready dataset: job title, company, the **exact** posting date, location, published salary range, seniority, employment type, industry, applicant count, the full description, and — when the posting names one — **the recruiter who posted it, with their profile link**.
 
 No login. No cookies. No session tokens. **No per-run startup fee** — you pay for jobs returned, and a run that finds nothing costs nothing.
-
----
 
 ## ✨ Why this one
 
@@ -22,49 +20,6 @@ Most LinkedIn job scrapers charge per result **and** a fee every time you press 
 | **Filters LinkedIn ignores** | Applied to the real data, so they actually work | Passed upstream and silently dropped |
 | **Startup fee** | **None** | $0.00005 – $0.01 charged on every run, results or not |
 | **Minimum run size** | 1 job | One competitor forces a 150-job minimum |
-
----
-
-## 🔗 Three ways to tell it what you want
-
-**1 — Paste a URL.** Copy any LinkedIn jobs URL straight out of your browser. Every filter already in it is kept.
-
-```
-https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer&location=London&geoId=100495523&f_TPR=r2592000
-```
-
-**2 — Paste a single job link.** Get one posting in full.
-
-```
-https://www.linkedin.com/jobs/view/4466429011
-```
-
-**3 — Just describe it.** No URLs, no ID lookups:
-
-```json
-{
-  "keywords": ["Software Engineer", "Backend Engineer"],
-  "locations": ["London", "Berlin"],
-  "datePosted": "pastWeek"
-}
-```
-
-Type a location in plain words and the Actor resolves it to the right place on LinkedIn for you. Same for companies — `"companyNames": ["Stripe"]` works; you never have to hunt down a numeric ID.
-
-You can mix all three in one run. Everything is merged and de-duplicated, and each row records the search that delivered it. When several of your searches match the same job, the full overlap is recorded in the run summary.
-
----
-
-## 🎯 Why scrape LinkedIn jobs?
-
-- **Recruiting & sourcing** — track which companies are hiring, for what, and how fast their roles fill.
-- **Sales prospecting** — a company hiring five Salesforce admins is a company buying Salesforce tooling. Hiring is the earliest public buying signal there is.
-- **Market & salary research** — build real pay benchmarks from published ranges, by role, level and city.
-- **Job boards & aggregators** — keep a niche board stocked without maintaining scrapers.
-- **Job seekers** — monitor new postings in your niche and reach the named recruiter before the queue builds.
-- **Competitive intelligence** — watch a competitor's headcount plans before they announce anything.
-
----
 
 ## 📦 What data does it extract?
 
@@ -110,9 +65,59 @@ You can mix all three in one run. Everything is merged and de-duplicated, and ea
 - `search`, `found_by` — which of your searches delivered it
 - `detail_scraped`, `detail_error`, `scraped_at`, `success`, `error_type`, `source_url`
 
----
+## 🎯 Why scrape LinkedIn jobs?
 
-## ⚙️ How to use it
+- **Recruiting & sourcing** — track which companies are hiring, for what, and how fast their roles fill.
+- **Sales prospecting** — a company hiring five Salesforce admins is a company buying Salesforce tooling. Hiring is the earliest public buying signal there is.
+- **Market & salary research** — build real pay benchmarks from published ranges, by role, level and city.
+- **Job boards & aggregators** — keep a niche board stocked without maintaining scrapers.
+- **Job seekers** — monitor new postings in your niche and reach the named recruiter before the queue builds.
+- **Competitive intelligence** — watch a competitor's headcount plans before they announce anything.
+
+## 🚀 How do I use LinkedIn Jobs Scraper?
+
+1. Open the Actor's **Input** tab.
+2. Tell it what to search — paste a LinkedIn jobs URL, paste a single job link, or type job titles and locations in plain words (the three ways are below).
+3. Optionally narrow the results under **Refine the results** and set **Max jobs**.
+4. Click **Start**. When the run finishes, open the dataset and export it as JSON, CSV or Excel — or pick one of the ready-made views.
+
+### 🔗 Three ways to tell it what you want
+
+**1 — Paste a URL.** Copy any LinkedIn jobs URL straight out of your browser. Every filter already in it is kept.
+
+```
+https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer&location=London&geoId=100495523&f_TPR=r2592000
+```
+
+**2 — Paste a single job link.** Get one posting in full.
+
+```
+https://www.linkedin.com/jobs/view/4466429011
+```
+
+**3 — Just describe it.** No URLs, no ID lookups:
+
+```json
+{
+  "keywords": ["Software Engineer", "Backend Engineer"],
+  "locations": ["London", "Berlin"],
+  "datePosted": "pastWeek"
+}
+```
+
+Type a location in plain words and the Actor resolves it to the right place on LinkedIn for you. Same for companies — `"companyNames": ["Stripe"]` works; you never have to hunt down a numeric ID.
+
+You can mix all three in one run. Everything is merged and de-duplicated, and each row records the search that delivered it. When several of your searches match the same job, the full overlap is recorded in the run summary.
+
+## 💰 How much does it cost to scrape LinkedIn jobs?
+
+$0.0007 per job on the free plan, dropping to $0.0006 (Bronze), $0.0005 (Silver) and $0.00045 (Gold and above). So 1,000 jobs is $0.70, or $0.45 on a Gold plan.
+
+**Is there a fee just for running it?** No. Every comparable Actor charges a startup fee on each run — between $0.00005 and $0.01 — whether or not it finds anything. This one charges only for jobs actually delivered to your dataset, so an over-filtered search that returns nothing costs you nothing. Each job is delivered only once its charge goes through, and error and guidance rows are free.
+
+**What happens at my spending limit?** The run stops there. Every job delivered up to that point is yours, and nothing past the limit is delivered or charged; the run's status message tells you how many jobs you got. Raise the limit to collect more.
+
+## ⬅️ Input
 
 ### Where to search
 
@@ -172,9 +177,9 @@ On: full description, salary, seniority, employment type, industry, applicant co
 #### `deduplicateJobs` (Boolean) — default `true`
 #### `maxConcurrency` (Integer) — default `5`
 
----
+## ➡️ Output
 
-## 📊 Sample output
+### 📊 Sample output
 
 ```json
 {
@@ -223,51 +228,7 @@ With a published pay range:
 }
 ```
 
----
-
-## Other Actors you might need
-
-<!-- RECOMMENDED:START (generated by apify-actor-forge/tools/recommend.py; edits inside are overwritten) -->
-
-| Actor | What it adds |
-|---|---|
-| **[LinkedIn Company Scraper](https://apify.com/dz_omar/linkedin-company-scraper?fpr=smcx63)** | LinkedIn company pages in bulk: industry, employee count, HQ, offices & recent posts |
-| **[LinkedIn Ads Scraper](https://apify.com/dz_omar/linkedin-ads-scraper?fpr=smcx63)** | Extract comprehensive LinkedIn ads data from the Ad Library. |
-| **[California Business & UCC Lien Search](https://apify.com/dz_omar/california-bizfile-scraper?fpr=smcx63)** | California business entities & UCC liens: status, registered agent and filings |
-| **[realestate.com.au Agents Scraper](https://apify.com/dz_omar/realestate-com-au-agents-scraper?fpr=smcx63)** | Agents & agencies by suburb or postcode: emails, phones, listing counts & median sold price |
-| **[AI Scraper](https://apify.com/dz_omar/ai-lead-extractor?fpr=smcx63)** | Emails, phones, job titles & social links from any website, plus custom AI data fields |
-
-<!-- RECOMMENDED:END -->
-
-## ❓ Frequently asked questions
-
-**Do I need a LinkedIn account, cookies or a session token?**
-No. The Actor reads only what LinkedIn publishes publicly. Nothing to log into, nothing to expire, nothing to get your account restricted.
-
-**What does it cost?**
-$0.0007 per job on the free plan, dropping to $0.0006 (Bronze), $0.0005 (Silver) and $0.00045 (Gold and above). So 1,000 jobs is $0.70, or $0.45 on a Gold plan.
-
-**Is there a fee just for running it?**
-No. Every comparable Actor charges a startup fee on each run — between $0.00005 and $0.01 — whether or not it finds anything. This one charges only for jobs actually delivered to your dataset, so an over-filtered search that returns nothing costs you nothing. You are also never billed for rows the Actor could not complete: anything delivered without a charge is marked with `charged: false` and the reason.
-
-**Why is `apply_url` always empty?**
-LinkedIn reveals the employer's application link only to signed-in users. Rather than fill the column with the LinkedIn job URL — which would look like an apply link while pointing back to LinkedIn — it is reported as `null`. Use `apply_type` to tell an on-LinkedIn application from one that hands off to the employer, and `job_url` to open the posting.
-
-**Why do some jobs have no salary?**
-Most employers do not publish one. Where a range exists it is captured and parsed; where none exists the field is `null` rather than guessed. Set `requireSalary` to keep only jobs that published one.
-
-**How many jobs can one search return?**
-LinkedIn's public job search will not page past **1,000 results** for any single query, however broad it is — a search matching 11,000 jobs still yields at most 1,000. The Actor warns you when a search exceeds this. To collect more, split the run into narrower searches: a shorter `postedWithinHours` window, a tighter location, or one search per company.
-
-**Can I run it on a schedule?**
-Yes. Combine a Schedule with `postedWithinHours` to poll for genuinely new postings, and `job_id` to tell new from already-seen.
-
-**Why did I get fewer jobs than `maxItems`?**
-Either the search ran out of matches, or your filters removed them. The run log and `RUN_SUMMARY` report exactly which filter rejected how many.
-
----
-
-## 📋 Dataset views
+### 📋 Dataset views
 
 The dataset ships with five ready-made views, so you rarely need to wrangle columns:
 
@@ -277,25 +238,64 @@ The dataset ships with five ready-made views, so you rarely need to wrangle colu
 - **Full descriptions** — the complete job text
 - **Problems** — anything that could not be scraped, and why
 
+## Other Actors you might need
+
+<!-- RECOMMENDED:START (generated by apify-actor-forge/tools/recommend.py; edits inside are overwritten) -->
+
+| Actor | What it adds |
+|---|---|
+| **[LinkedIn Company Scraper](https://apify.com/dz_omar/linkedin-company-scraper?fpr=smcx63)** | LinkedIn company pages in bulk: industry, employee count, HQ, offices & recent posts |
+| **[LinkedIn Ads Scraper](https://apify.com/dz_omar/linkedin-ads-scraper?fpr=smcx63)** | Impressions, Targeting & Many Searches |
+| **[California Business & UCC Lien Search](https://apify.com/dz_omar/california-bizfile-scraper?fpr=smcx63)** | California business entities & UCC liens: status, registered agent and filings |
+| **[realestate.com.au Agents Scraper](https://apify.com/dz_omar/realestate-com-au-agents-scraper?fpr=smcx63)** | Agents & agencies by suburb or postcode: emails, phones, listing counts & median sold price |
+| **[AI Scraper](https://apify.com/dz_omar/ai-lead-extractor?fpr=smcx63)** | Emails, phones, job titles & social links from any website, plus custom AI data fields |
+
+<!-- RECOMMENDED:END -->
+
+## ❓ FAQ
+
+### Do I need a LinkedIn account, cookies or a session token?
+
+No. The Actor reads only what LinkedIn publishes publicly. Nothing to log into, nothing to expire, nothing to get your account restricted.
+
+### Why is `apply_url` always empty?
+
+LinkedIn reveals the employer's application link only to signed-in users. Rather than fill the column with the LinkedIn job URL — which would look like an apply link while pointing back to LinkedIn — it is reported as `null`. Use `apply_type` to tell an on-LinkedIn application from one that hands off to the employer, and `job_url` to open the posting.
+
+### Why do some jobs have no salary?
+
+Most employers do not publish one. Where a range exists it is captured and parsed; where none exists the field is `null` rather than guessed. Set `requireSalary` to keep only jobs that published one.
+
+### How many jobs can one search return?
+
+LinkedIn's public job search will not page past **1,000 results** for any single query, however broad it is — a search matching 11,000 jobs still yields at most 1,000. The Actor warns you when a search exceeds this. To collect more, split the run into narrower searches: a shorter `postedWithinHours` window, a tighter location, or one search per company.
+
+### Can I run it on a schedule?
+
+Yes. Combine a Schedule with `postedWithinHours` to poll for genuinely new postings, and `job_id` to tell new from already-seen.
+
+### Why did I get fewer jobs than `maxItems`?
+
+Either the search ran out of matches, your filters removed them, or the run reached your spending limit and stopped. The run log and `RUN_SUMMARY` report exactly which filter rejected how many, and whether the spending limit was reached.
+
+## Support
+
+- 🌐 **Website:** [flowextractapi.com](https://flowextractapi.com)
+- 📧 **Email:** [support@flowextractapi.com](mailto:support@flowextractapi.com)
+- 💬 **GitHub:** [FlowExtractAPI](https://github.com/FlowExtractAPI)
+- 💼 **LinkedIn:** [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
+- 🐦 **X (Twitter):** [@FlowExtractAPI](https://x.com/FlowExtractAPI)
+- 📱 **Facebook:** [flowextractapi](https://www.facebook.com/flowextractapi)
+- 🎵 **TikTok:** [@flowextractapi](https://www.tiktok.com/@flowextractapi)
+
+## Legal & compliance
+
+- **Public data only** — job postings any logged-out visitor can see; no login, no cookies, no account credentials, no member-only data.
+- **Rate limiting** — modest request rates with back-off.
+- **Data protection** — the Actor keeps nothing beyond the run's own dataset, which you control. Job postings routinely name a recruiter; where they do, that name is personal data, and you need a lawful basis (GDPR, CCPA and any other law that applies to you) before storing or contacting them.
+- **Commercial use** — suitable for business intelligence and research.
+- No affiliation with or endorsement by LinkedIn Corporation is implied.
+
 ---
 
-## ⚖️ Legal & compliance
-
-This Actor collects only publicly available job postings — the same pages any visitor can view without signing in. It does not log in, does not use anyone's account credentials, and does not access private or member-only data.
-
-You are responsible for how you use the data, including compliance with GDPR, CCPA and any other law that applies to you. Job postings routinely name a recruiter; where they do, that name is personal data and you should have a lawful basis before storing or contacting them.
-
----
-
-## 🤝 Support
-
-### Get help
-- **Issues & feature requests** — open an issue on the Actor's page
-- **Questions** — use the Apify Actor chat
-
-### Social
-- GitHub: [FlowExtractAPI](https://github.com/FlowExtractAPI)
-
----
-
-*Built and maintained by FlowExtract API.*
+*LinkedIn Jobs Scraper — by FlowExtract API. Turn any website into structured data.*
