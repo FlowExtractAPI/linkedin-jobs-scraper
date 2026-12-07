@@ -113,7 +113,7 @@ You can mix all three in one run. Everything is merged and de-duplicated, and ea
 
 $0.0007 per job on the free plan, dropping to $0.0006 (Bronze), $0.0005 (Silver) and $0.00045 (Gold and above). So 1,000 jobs is $0.70, or $0.45 on a Gold plan.
 
-**Is there a fee just for running it?** No. Every comparable Actor charges a startup fee on each run — between $0.00005 and $0.01 — whether or not it finds anything. This one charges only for jobs actually delivered to your dataset, so an over-filtered search that returns nothing costs you nothing. Each job is delivered only once its charge goes through, and error and guidance rows are free.
+**Is there a fee just for running it?** No. Every comparable Actor charges a startup fee on each run — between $0.00005 and $0.01 — whether or not it finds anything. This one charges only for jobs actually delivered to your dataset, so an over-filtered search that returns nothing costs you nothing. Each job is delivered only once its charge goes through, and error and guidance rows are never charged.
 
 **What happens at my spending limit?** The run stops there. Every job delivered up to that point is yours, and nothing past the limit is delivered or charged; the run's status message tells you how many jobs you got. Raise the limit to collect more.
 
